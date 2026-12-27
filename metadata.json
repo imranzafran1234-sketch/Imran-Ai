@@ -1,0 +1,6 @@
+{
+  "name": "IMRAN AI",
+  "description": "Independent Artificial Intelligence Ecosystem — sembang, penaakulan, penjanaan imej tempatan, suara langsung, carian web sendiri, memori jangka panjang, projek, kemahiran dan pencipta fail tanpa bergantung kepada API AI pihak ketiga.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

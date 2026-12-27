@@ -1,0 +1,391 @@
+{
+  "completedAt": "2026-12-25T14:29:39.478Z",
+  "durationMs": 3139,
+  "filesRead": [
+    {
+      "file": "README.md",
+      "words": 428
+    },
+    {
+      "file": "src/types.ts",
+      "words": 72
+    },
+    {
+      "file": "server/engines/personalityEngine.ts",
+      "words": 22
+    },
+    {
+      "file": "server/engines/reasoningEngine.ts",
+      "words": 188
+    },
+    {
+      "file": "server/engines/memoryEngine.ts",
+      "words": 31
+    },
+    {
+      "file": "server/engines/searchEngine.ts",
+      "words": 112
+    },
+    {
+      "file": "server/engines/codeEngine.ts",
+      "words": 50
+    },
+    {
+      "file": "server/engines/interactiveEngine.ts",
+      "words": 32
+    },
+    {
+      "file": "server/engines/imageGenerator.ts",
+      "words": 34
+    },
+    {
+      "file": "server/engines/visionEngine.ts",
+      "words": 24
+    },
+    {
+      "file": "server/engines/fileCreator.ts",
+      "words": 47
+    },
+    {
+      "file": "server/engines/skillInspector.ts",
+      "words": 18
+    },
+    {
+      "file": "server/engines/agentEngine.ts",
+      "words": 100
+    }
+  ],
+  "corpusTopicsTrained": 114,
+  "userRecordsTrained": 0,
+  "webTopicsLearned": 1,
+  "totalWordsProcessed": 15337,
+  "stats": {
+    "name": "IMRAN AI Core Language Engine v5",
+    "architecture": "BM25 + Bilingual Stemmer + Fuzzy Typo Matcher + Knowledge-Grounded Planner + Trigram/Bigram + Symbolic Solver",
+    "vocabularySize": 6820,
+    "bigramCount": 6721,
+    "trigramCount": 14266,
+    "documentsTrained": 242,
+    "lastTrainedAt": "2026-12-25T14:29:38.582Z",
+    "corpusTopics": 114,
+    "webLearnedDocs": 1,
+    "userTrainedDocs": 0,
+    "positiveFeedbackCount": 0,
+    "honestDisclosure": "Enjin bahasa tempatan IMRAN AI berjalan 100% tanpa API AI pihak ketiga merangkumi 114 topik pembelajaran dwibahasa, toleransi ejaan, carian berita RSS/web selamat, analisis & perbandingan fakta serta penyelesai matematik/kewangan/geometri simbolik. Secara jujur, ia masih bukan model neural berbilion parameter.",
+    "thirdPartyApis": "Tiada (0 API AI luar digunakan)"
+  },
+  "benchmark": {
+    "total": 51,
+    "passed": 51,
+    "accuracyPct": 100,
+    "results": [
+      {
+        "prompt": "Apa itu kecerdasan buatan AI?",
+        "expectedTopic": "Kecerdasan Buatan (AI)",
+        "gotTopic": "Kecerdasan Buatan (AI)",
+        "pass": true
+      },
+      {
+        "prompt": "Macam mana nak belajar Python?",
+        "expectedTopic": "Bahasa Pengaturcaraan Python",
+        "gotTopic": "Bahasa Pengaturcaraan Python",
+        "pass": true
+      },
+      {
+        "prompt": "Terangkan Hukum Newton dan graviti",
+        "expectedTopic": "Fizik: Hukum Newton & Graviti",
+        "gotTopic": "Fizik: Hukum Newton & Graviti",
+        "pass": true
+      },
+      {
+        "prompt": "Apakah proses fotosintesis dan DNA?",
+        "expectedTopic": "Biologi: Sel, Fotosintesis & DNA",
+        "gotTopic": "Biologi: Sel, Fotosintesis & DNA",
+        "pass": true
+      },
+      {
+        "prompt": "Susunan planet dalam sistem suria",
+        "expectedTopic": "Astronomi & Sistem Suria",
+        "gotTopic": "Astronomi & Sistem Suria",
+        "pass": true
+      },
+      {
+        "prompt": "Bila Malaysia merdeka?",
+        "expectedTopic": "Malaysia: Sejarah, Negeri & Geografi",
+        "gotTopic": "Malaysia: Sejarah, Negeri & Geografi",
+        "pass": true
+      },
+      {
+        "prompt": "Cara elak phishing dan XSS?",
+        "expectedTopic": "Keselamatan Siber & Perlindungan Akaun",
+        "gotTopic": "Keselamatan Siber & Perlindungan Akaun",
+        "pass": true
+      },
+      {
+        "prompt": "Macam mana nak urus bajet 50/30/20?",
+        "expectedTopic": "Pengurusan Kewangan, Simpanan & Perniagaan",
+        "gotTopic": "Pengurusan Kewangan, Simpanan & Perniagaan",
+        "pass": true
+      },
+      {
+        "prompt": "Teknik belajar berkesan untuk SPM",
+        "expectedTopic": "Teknik Belajar Berkesan & Peperiksaan",
+        "gotTopic": "Teknik Belajar Berkesan & Peperiksaan",
+        "pass": true
+      },
+      {
+        "prompt": "Cara tulis surat rasmi yang kemas",
+        "expectedTopic": "Menulis Surat Rasmi, E-mel & Karangan",
+        "gotTopic": "Menulis Surat Rasmi, E-mel & Karangan",
+        "pass": true
+      },
+      {
+        "prompt": "Apakah arahan asas Git dan commit?",
+        "expectedTopic": "Asas Git & Kawalan Versi",
+        "gotTopic": "Asas Git & Kawalan Versi",
+        "pass": true
+      },
+      {
+        "prompt": "Fungsi SQL primary key dan database",
+        "expectedTopic": "Pangkalan Data & Asas SQL",
+        "gotTopic": "Pangkalan Data & Asas SQL",
+        "pass": true
+      },
+      {
+        "prompt": "Perbezaan CPU GPU dan RAM",
+        "expectedTopic": "Perkakasan Komputer & Rangkaian",
+        "gotTopic": "Perkakasan Komputer & Rangkaian",
+        "pass": true
+      },
+      {
+        "prompt": "Hukum Ohm dan kuasa elektrik",
+        "expectedTopic": "Fizik: Cahaya, Bunyi & Elektrik",
+        "gotTopic": "Fizik: Cahaya, Bunyi & Elektrik",
+        "pass": true
+      },
+      {
+        "prompt": "Skala pH asid dan alkali dalam kimia",
+        "expectedTopic": "Kimia: Atom, Jadual Berkala & pH",
+        "gotTopic": "Kimia: Atom, Jadual Berkala & pH",
+        "pass": true
+      },
+      {
+        "prompt": "Apakah fungsi median dan kebarangkalian?",
+        "expectedTopic": "Statistik & Kebarangkalian",
+        "gotTopic": "Statistik & Kebarangkalian",
+        "pass": true
+      },
+      {
+        "prompt": "Sejarah Kesultanan Melayu Melaka dan tamadun",
+        "expectedTopic": "Sejarah Dunia & Tamadun",
+        "gotTopic": "Sejarah Dunia & Tamadun",
+        "pass": true
+      },
+      {
+        "prompt": "Berapa jam tidur untuk kesihatan harian?",
+        "expectedTopic": "Kesihatan Asas, Tidur & Kesejahteraan",
+        "gotTopic": "Kesihatan Asas, Tidur & Kesejahteraan",
+        "pass": true
+      },
+      {
+        "prompt": "Maksud kod status HTTP 404 dan 500 pada REST API",
+        "expectedTopic": "REST API & Kod Status HTTP",
+        "gotTopic": "REST API & Kod Status HTTP",
+        "pass": true
+      },
+      {
+        "prompt": "Apa itu Big-O dan binary search algoritma?",
+        "expectedTopic": "Struktur Data, Algoritma & Big-O",
+        "gotTopic": "Struktur Data, Algoritma & Big-O",
+        "pass": true
+      },
+      {
+        "prompt": "Apakah fungsi Docker container dan cloud?",
+        "expectedTopic": "Docker, Container & Cloud Computing",
+        "gotTopic": "Docker, Container & Cloud Computing",
+        "pass": true
+      },
+      {
+        "prompt": "Beza hashing SHA-256 dan blockchain kriptografi",
+        "expectedTopic": "Kriptografi, Hashing & Blockchain",
+        "gotTopic": "Kriptografi, Hashing & Blockchain",
+        "pass": true
+      },
+      {
+        "prompt": "Cara debugging dan unit test untuk baiki bug",
+        "expectedTopic": "Pengujian Perisian & Debugging Berkesan",
+        "gotTopic": "Pengujian Perisian & Debugging Berkesan",
+        "pass": true
+      },
+      {
+        "prompt": "Apakah punca gempa bumi dan plat tektonik?",
+        "expectedTopic": "Geologi Bumi, Gempa & Lautan",
+        "gotTopic": "Geologi Bumi, Gempa & Lautan",
+        "pass": true
+      },
+      {
+        "prompt": "Apakah prinsip Rukun Negara dan parlimen Malaysia?",
+        "expectedTopic": "Rukun Negara & Sistem Kerajaan Malaysia",
+        "gotTopic": "Rukun Negara & Sistem Kerajaan Malaysia",
+        "pass": true
+      },
+      {
+        "prompt": "Formula asas terbitan dan kamiran kalkulus",
+        "expectedTopic": "Kalkulus Asas: Had, Terbitan & Kamiran",
+        "gotTopic": "Kalkulus Asas: Had, Terbitan & Kamiran",
+        "pass": true
+      },
+      {
+        "prompt": "Tips lulus temuduga kerja dengan kaedah STAR",
+        "expectedTopic": "Resume, CV & Persediaan Temuduga Kerja",
+        "gotTopic": "Resume, CV & Persediaan Temuduga Kerja",
+        "pass": true
+      },
+      {
+        "prompt": "Langkah pertolongan cemas luka dan melecur",
+        "expectedTopic": "Pertolongan Cemas Asas & Keselamatan",
+        "gotTopic": "Pertolongan Cemas Asas & Keselamatan",
+        "pass": true
+      },
+      {
+        "prompt": "Ajar saya sains dari asas",
+        "expectedTopic": "Sains: Panduan Lengkap & Kaedah Saintifik",
+        "gotTopic": "Sains: Panduan Lengkap & Kaedah Saintifik",
+        "pass": true
+      },
+      {
+        "prompt": "Ajar saya matematik",
+        "expectedTopic": "Matematik: Panduan Lengkap Asas hingga Lanjutan",
+        "gotTopic": "Matematik: Panduan Lengkap Asas hingga Lanjutan",
+        "pass": true
+      },
+      {
+        "prompt": "Terangkan biologi secara mudah",
+        "expectedTopic": "Biologi: Panduan Lengkap Hidupan & Ekosistem",
+        "gotTopic": "Biologi: Panduan Lengkap Hidupan & Ekosistem",
+        "pass": true
+      },
+      {
+        "prompt": "Belajar fizik secara menyeluruh",
+        "expectedTopic": "Fizik: Panduan Lengkap Daya, Tenaga & Gelombang",
+        "gotTopic": "Fizik: Panduan Lengkap Daya, Tenaga & Gelombang",
+        "pass": true
+      },
+      {
+        "prompt": "Apa itu ilmu kimia?",
+        "expectedTopic": "Kimia: Panduan Lengkap Jirim & Tindak Balas",
+        "gotTopic": "Kimia: Panduan Lengkap Jirim & Tindak Balas",
+        "pass": true
+      },
+      {
+        "prompt": "Macam mana nak kuasai bahasa?",
+        "expectedTopic": "Bahasa & Komunikasi: Melayu, Inggeris & Penulisan",
+        "gotTopic": "Bahasa & Komunikasi: Melayu, Inggeris & Penulisan",
+        "pass": true
+      },
+      {
+        "prompt": "Ajar saya rangkaian neural tiruan",
+        "expectedTopic": "Rangkaian Neural Tiruan (Neural Networks)",
+        "gotTopic": "Rangkaian Neural Tiruan (Neural Networks)",
+        "pass": true
+      },
+      {
+        "prompt": "Apa itu model bahasa besar LLM?",
+        "expectedTopic": "Model Bahasa Besar (LLM & Transformer)",
+        "gotTopic": "Model Bahasa Besar (LLM & Transformer)",
+        "pass": true
+      },
+      {
+        "prompt": "Terangkan pembelajaran mesin",
+        "expectedTopic": "Pembelajaran Mesin (Machine Learning)",
+        "gotTopic": "Pembelajaran Mesin (Machine Learning)",
+        "pass": true
+      },
+      {
+        "prompt": "Beri pelajaran undang-undang asas",
+        "expectedTopic": "Undang-undang Asas & Hak Pengguna",
+        "gotTopic": "Undang-undang Asas & Hak Pengguna",
+        "pass": true
+      },
+      {
+        "prompt": "Ajar saya psikologi dan bias kognitif",
+        "expectedTopic": "Psikologi: Minda, Emosi & Tingkah Laku",
+        "gotTopic": "Psikologi: Minda, Emosi & Tingkah Laku",
+        "pass": true
+      },
+      {
+        "prompt": "Cara belajar fotografi dan segi tiga pendedahan",
+        "expectedTopic": "Fotografi: Segi Tiga Pendedahan & Komposisi",
+        "gotTopic": "Fotografi: Segi Tiga Pendedahan & Komposisi",
+        "pass": true
+      },
+      {
+        "prompt": "Ajar asas robotik dan sensor",
+        "expectedTopic": "Robotik: Sensor, Penggerak & Kawalan",
+        "gotTopic": "Robotik: Sensor, Penggerak & Kawalan",
+        "pass": true
+      },
+      {
+        "prompt": "Bagaimana AI memahami video?",
+        "expectedTopic": "Pemahaman Video & Analisis Rangka Masa",
+        "gotTopic": "Pemahaman Video & Analisis Rangka Masa",
+        "pass": true
+      },
+      {
+        "prompt": "Terangkan keselamatan AI dan prompt injection",
+        "expectedTopic": "Keselamatan AI (AI Safety & Alignment)",
+        "gotTopic": "Keselamatan AI (AI Safety & Alignment)",
+        "pass": true
+      },
+      {
+        "prompt": "Ajar teori muzik dan kord asas",
+        "expectedTopic": "Muzik: Teori, Nota, Kord & Irama",
+        "gotTopic": "Muzik: Teori, Nota, Kord & Irama",
+        "pass": true
+      },
+      {
+        "prompt": "Terangkan proses fotosisntesis tumbuhan",
+        "expectedTopic": "Biologi: Sel, Fotosintesis & DNA",
+        "gotTopic": "Biologi: Sel, Fotosintesis & DNA",
+        "pass": true
+      },
+      {
+        "prompt": "Macam mana guna pyhton untuk automasi",
+        "expectedTopic": "Bahasa Pengaturcaraan Python",
+        "gotTopic": "Bahasa Pengaturcaraan Python",
+        "pass": true
+      },
+      {
+        "prompt": "Bandingkan Python dan JavaScript",
+        "expectedTopic": "Analisis Perbandingan",
+        "gotTopic": "Analisis Perbandingan",
+        "pass": true
+      },
+      {
+        "prompt": "Buat pelan belajar bahasa Inggeris",
+        "expectedTopic": "Pelan Tindakan",
+        "gotTopic": "Pelan Tindakan",
+        "pass": true
+      },
+      {
+        "prompt": "faedah kompaun RM10000 5% 10 tahun",
+        "expectedTopic": "Symbolic: finance",
+        "gotTopic": "Symbolic: finance",
+        "pass": true
+      },
+      {
+        "prompt": "luas bulatan r=7",
+        "expectedTopic": "Symbolic: geometry",
+        "gotTopic": "Symbolic: geometry",
+        "pass": true
+      },
+      {
+        "prompt": "tukar 255 ke binari",
+        "expectedTopic": "Symbolic: base_convert",
+        "gotTopic": "Symbolic: base_convert",
+        "pass": true
+      }
+    ]
+  },
+  "honestNote": "Semua dokumen ekosistem, korpus ilmu dwibahasa, skill/projek/pustaka bukan sensitif dan kurikulum web yang tersedia telah dibaca serta dilatih ke dalam berat BM25/n-gram tempatan IMRAN AI. Secara jujur, ini ialah model statistik & simbolik ringan tanpa API luar — bukan model neural berbilion parameter yang memerlukan kluster GPU."
+}

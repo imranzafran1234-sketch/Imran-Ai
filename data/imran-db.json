@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "id": "local-workspace",
+      "email": "pengguna@imran.local",
+      "name": "Tetamu Tempatan",
+      "role": "user",
+      "avatarColor": "#7c3aed",
+      "createdAt": "2026-12-25T13:31:12.730Z",
+      "lastLoginAt": "2026-12-25T13:31:12.730Z",
+      "customInstructions": "",
+      "preferredLanguage": "auto",
+      "theme": "dark",
+      "voiceSettings": {
+        "profileId": "berat",
+        "toneMode": "deep",
+        "pauseMs": 260,
+        "gender": "male",
+        "voiceName": "",
+        "rate": 0.88,
+        "pitch": 0.5,
+        "volume": 0.9,
+        "autoReadInLive": true,
+        "interruptSensitivity": 0.6
+      },
+      "privacySettings": {
+        "allowMemoryExtraction": true,
+        "saveAuditLogs": true,
+        "shareDiagnostics": false
+      },
+      "passwordHash": "4db3d72ce46b5da64b80a065a7a98416:eea1088d7216ecf54dee37feda7335b8c4d24fa8596df521ef8f8cb7484890c899069e6b0a00a5cfca127f79c0fee610830bdb183c3922ab711071bbaca087b0"
+    }
+  ],
+  "sessions": [],
+  "conversations": [],
+  "memories": [],
+  "skills": [
+    {
+      "id": "1197f57a-e3fb-4f06-b80b-604a62d64e85",
+      "userId": "local-workspace",
+      "name": "Guru Sains & Matematik",
+      "description": "Menerangkan konsep sains, fizik dan matematik dengan analogi mudah dan latihan interaktif.",
+      "instructions": "Pecahkan langkah pengiraan satu persatu dan sediakan soalan kuiz ringkas bila sesuai.",
+      "version": "1.0.0",
+      "enabled": true,
+      "permissions": [
+        "chat",
+        "interactive"
+      ],
+      "files": [
+        {
+          "path": "manifest.json",
+          "size": 312,
+          "type": "application/json"
+        }
+      ],
+      "securityReport": {
+        "safe": true,
+        "score": 100,
+        "filesScanned": 1,
+        "warnings": [],
+        "blockedItems": [],
+        "dependencies": [],
+        "scannedAt": "2026-12-25T13:31:12.793Z"
+      },
+      "createdAt": "2026-12-25T13:31:12.793Z",
+      "updatedAt": "2026-12-25T13:31:12.793Z"
+    },
+    {
+      "id": "3b53beae-2e9e-4f9a-80e7-36231ee41a86",
+      "userId": "local-workspace",
+      "name": "Arkitek Kod & Web",
+      "description": "Membantu membina laman web, API tempatan dan menganalisis ralat keselamatan kod.",
+      "instructions": "Sentiasa utamakan kod modular, selamat, dan elakkan pattern berbahaya seperti eval atau innerHTML mentah.",
+      "version": "1.0.0",
+      "enabled": true,
+      "permissions": [
+        "chat",
+        "code",
+        "files"
+      ],
+      "files": [
+        {
+          "path": "manifest.json",
+          "size": 288,
+          "type": "application/json"
+        }
+      ],
+      "securityReport": {
+        "safe": true,
+        "score": 100,
+        "filesScanned": 1,
+        "warnings": [],
+        "blockedItems": [],
+        "dependencies": [],
+        "scannedAt": "2026-12-25T13:31:12.793Z"
+      },
+      "createdAt": "2026-12-25T13:31:12.793Z",
+      "updatedAt": "2026-12-25T13:31:12.793Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "f6679ad9-2b88-4265-9076-fc10104d08ae",
+      "userId": "local-workspace",
+      "name": "Ekosistem IMRAN AI",
+      "description": "Ruang kerja utama untuk merancang, menguji dan melatih modul AI bebas.",
+      "instructions": "Fokus kepada penyelesaian sumber terbuka, pantas, selamat dan praktikal.",
+      "accentColor": "#7c3aed",
+      "createdAt": "2026-12-25T13:31:12.794Z",
+      "updatedAt": "2026-12-25T13:31:12.794Z"
+    }
+  ],
+  "library": [],
+  "images": [],
+  "remoteTasks": [],
+  "auditLogs": [
+    {
+      "id": "9e3b29c7-0200-4836-adf2-6ed4a7bfab5f",
+      "userId": "local-workspace",
+      "action": "ai.ecosystem_eval",
+      "detail": "Audit ekosistem penuh: 8/8 (100%).",
+      "createdAt": "2026-12-25T14:30:36.059Z"
+    },
+    {
+      "id": "5167fa64-29c9-484e-ad6e-d62533da09f2",
+      "userId": "local-workspace",
+      "action": "ai.ecosystem_eval",
+      "detail": "Audit ekosistem penuh: 8/8 (100%).",
+      "createdAt": "2026-12-25T14:29:40.508Z"
+    },
+    {
+      "id": "5bd5489e-2979-4967-9246-8f876d48393c",
+      "userId": "local-workspace",
+      "action": "ai.deep_train",
+      "detail": "Baca & latih penuh: 13 fail, 15337 patah perkataan, benchmark 100%.",
+      "createdAt": "2026-12-25T14:29:39.479Z"
+    },
+    {
+      "id": "59243189-da0d-48f1-b2ad-e2201302d666",
+      "userId": "local-workspace",
+      "action": "ai.deep_train",
+      "detail": "Baca & latih penuh: 13 fail, 15336 patah perkataan, benchmark 98%.",
+      "createdAt": "2026-12-25T14:28:46.372Z"
+    },
+    {
+      "id": "7f693588-b61d-431d-b38b-81ff853226da",
+      "userId": "local-workspace",
+      "action": "ai.ecosystem_eval",
+      "detail": "Audit ekosistem penuh: 7/8 (88%).",
+      "createdAt": "2026-12-25T14:18:54.911Z"
+    },
+    {
+      "id": "67a76f34-dc7f-45cc-84e9-d2aa0389c2dc",
+      "userId": "local-workspace",
+      "action": "ai.ecosystem_eval",
+      "detail": "Audit ekosistem penuh: 7/8 (88%).",
+      "createdAt": "2026-12-25T14:17:52.744Z"
+    },
+    {
+      "id": "fee726ea-404b-45ce-99b0-285da819e0f6",
+      "userId": "local-workspace",
+      "action": "ai.deep_train",
+      "detail": "Baca & latih penuh: 13 fail, 8421 patah perkataan, benchmark 100%.",
+      "createdAt": "2026-12-25T14:17:45.892Z"
+    },
+    {
+      "id": "8894a454-7bcd-4bbc-892b-3dc9b892ad94",
+      "userId": "local-workspace",
+      "action": "ai.deep_train",
+      "detail": "Baca & latih penuh: 13 fail, 8421 patah perkataan, benchmark 98%.",
+      "createdAt": "2026-12-25T14:16:24.019Z"
+    },
+    {
+      "id": "a1382654-fb79-4486-821c-bcaded8f2b73",
+      "userId": "local-workspace",
+      "action": "ai.ecosystem_eval",
+      "detail": "Audit ekosistem penuh: 7/8 (88%).",
+      "createdAt": "2026-12-25T14:09:37.214Z"
+    },
+    {
+      "id": "250240be-60e7-479c-8213-9c5c2b468409",
+      "userId": "local-workspace",
+      "action": "ai.deep_train",
+      "detail": "Baca & latih penuh: 13 fail, 7201 patah perkataan, benchmark 100%.",
+      "createdAt": "2026-12-25T13:50:00.367Z"
+    },
+    {
+      "id": "774ce11c-fd23-4ebb-93ab-3451db4ff781",
+      "userId": "local-workspace",
+      "action": "ai.deep_train",
+      "detail": "Baca & latih penuh: 13 fail, 7201 patah perkataan, benchmark 94%.",
+      "createdAt": "2026-12-25T13:49:18.234Z"
+    },
+    {
+      "id": "5a8a2e27-e4f6-488a-ad48-059a0478ff14",
+      "userId": "local-workspace",
+      "action": "account.update",
+      "detail": "Tetapan profil atau suara dikemas kini.",
+      "createdAt": "2026-12-25T13:42:46.937Z"
+    },
+    {
+      "id": "6c3397db-7864-474b-b1aa-51ed071c54f2",
+      "userId": "local-workspace",
+      "action": "ai.deep_train",
+      "detail": "Baca & latih penuh: 13 fail, 4230 patah perkataan, benchmark 100%.",
+      "createdAt": "2026-12-25T13:41:14.183Z"
+    }
+  ],
+  "searchIndex": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPNHdqRGNTclZLTzJra3ZqblBBOUt3aWRxSnh3c0dFcnJKTDNyVk9HZDVRRFlxZ1Y1RUo1aDQzd0JWLWNoY0laS3NPTXBQRjltaFRBQ3FaWWZSZC1BZy1lVHlpd1p2N3hFcVl2bF9XMVlSQUpoTTBQMVc1cFhiQkJYRWxfTk9xTF9UeGRZbUFqQVhhV1J5anRUQmQzZ05BX3F2Q0FyYXhmdnRqX2RlN3BZNjF0NktLRmZxWnNjektWdkJRTllpeHhPZlM2cEVCeVNGZzd5cDhQdEdJVkpxcE4w?oc=5",
+      "title": "Malaysia Gazette. . Biasa Isteri Yang Beli...Ragam Persiapan Awal Keperluan Sekolah Anak Tinjauan Malaysia Gazette di Ampang hari ini mendap",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi3wFBVV95cUxPNHdqRGNTclZLTzJra3ZqblBBOUt3aWRxSnh3c0dFcnJKTDNyVk9HZDVRRFlxZ1Y1RUo1aDQzd0JWLWNoY0laS3NPTXBQRjltaFRBQ3FaWWZSZC1BZy1lVHlpd1p2N3hFcVl2bF9XMVlSQUpoTTBQMVc1cFhiQk",
+      "domain": "Facebook",
+      "tokens": [
+        "malaysia",
+        "gazette",
+        "biasa",
+        "isteri",
+        "beli",
+        "ragam",
+        "persiapan",
+        "awal",
+        "keperluan",
+        "sekolah",
+        "anak",
+        "tinjauan",
+        "ampang",
+        "hari",
+        "mendap",
+        "href",
+        "https",
+        "news",
+        "google",
+        "com",
+        "rss",
+        "articles",
+        "cbmi3wfbvv95cuxpnhdqrgntclzltzjra3zqblbbout3awrxsnh3c0dfcnjktdnyvk9hzdvrrflxz1y1ruo1adqzd0jwlwnoy0las3nptxbqrjltafrbq3fawwzszc1bzy1lvhlpd1p2n3hfcvl2bf9xmvlsqupottbqmvc1cfhiqk"
+      ],
+      "fetchedAt": "Thu, 24 Dec 2026 12:00:20 GMT"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSE03MmhiUVZmSE14eUFVRGlJc19qQmtrbkIwVWM0YUhNblFDOGdjU3puMC1pcDFpLVhxSGpvNl9GWHFGVUhRVk1uU2dPY3ZFNEFBbzljeFg2Zmc2R18yUGhDTjlQMHVaMEo3ZUVmc3EwdGxlUFo0VVU2N0VJOFB6WXZic2Q3WDFoeEgwLU1uYWR6TlVBbXZ1eFNHMlA?oc=5",
+      "title": "Malaysia kecam serangan bom ketika solat jenazah di Pakistan - Buletin TV3",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxOSE03MmhiUVZmSE14eUFVRGlJc19qQmtrbkIwVWM0YUhNblFDOGdjU3puMC1pcDFpLVhxSGpvNl9GWHFGVUhRVk1uU2dPY3ZFNEFBbzljeFg2Zmc2R18yUGhDTjlQMHVaMEo3ZUVmc3EwdGxlUFo0VVU2N0VJOF",
+      "domain": "Buletin TV3",
+      "tokens": [
+        "malaysia",
+        "kecam",
+        "serangan",
+        "bom",
+        "ketika",
+        "solat",
+        "jenazah",
+        "pakistan",
+        "buletin",
+        "tv3",
+        "href",
+        "https",
+        "news",
+        "google",
+        "com",
+        "rss",
+        "articles",
+        "cbminafbvv95cuxose03mmhiuvzmse14eufvrgljc19qqmtrbkiwvwm0yuhnblfdogdju3pumc1pcdfplvhxsgpvnl9gwhfgvuhrvk1uu2dpy3zfnefbbzljefg2zmc2r18yughdtjlqmhvameo3zuvmc3ewdgxlufo0vvu2n0vjof"
+      ],
+      "fetchedAt": "Fri, 25 Dec 2026 07:11:32 GMT"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQT20wV2kxYkZfZDNCX2VreW1rTW01aWNyNlBURmZCRGtiYTVfZUxDSlU2SXdvbjZxYUk3bjZEc196aWQ0aWhUblBVb3hkaS1lcllXRHNEUVRsdk1UYjloNTRaRWN1WHhSRWQwMWpyTVYzYkg0UXlLS1dyZXo0c0gwd2dnVU1kOS1vRnVaQ2FyUGJWZkhTbGZnckI1N2FaSmItNkN0N2RR?oc=5",
+      "title": "Johan Mahmood Merican angkat sumpah sebagai Senator hari ini - Astro Awani",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMipgFBVV95cUxQT20wV2kxYkZfZDNCX2VreW1rTW01aWNyNlBURmZCRGtiYTVfZUxDSlU2SXdvbjZxYUk3bjZEc196aWQ0aWhUblBVb3hkaS1lcllXRHNEUVRsdk1UYjloNTRaRWN1WHhSRWQwMWpyTVYzYkg0UXlLS1dyZXo0c0",
+      "domain": "Astro Awani",
+      "tokens": [
+        "johan",
+        "mahmood",
+        "merican",
+        "angkat",
+        "sumpah",
+        "sebagai",
+        "senator",
+        "hari",
+        "astro",
+        "awani",
+        "href",
+        "https",
+        "news",
+        "google",
+        "com",
+        "rss",
+        "articles",
+        "cbmipgfbvv95cuxqt20wv2kxykzfzdncx2vrew1rtw01awnynlburmzcrgtiytvfzuxdslu2sxdvbjzxyuk3bjzec196awq0awhublbvb3hkas1lcllxrhneuvrsdk1uyjlontrarwn1whhsrwqwmwpytvyzykg0uxlls1dyzxo0c0"
+      ],
+      "fetchedAt": "Mon, 21 Dec 2026 23:45:00 GMT"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPVWFxbEtFd3ZMNko0NUhnWWVTQVUtZ3lkQ1N4WlozcHVlN1ZUNVdzTzhVWnktMjRocHZhY0VFaGxiblBDaWJlQWxpdW1TOVJPRUk0VWNqa196OHRURE9renJxcXA5R1pLenZlWVdpSGpqWUp5S3VkSlREOE5YRDV1R3hyR2JVcmQ5N2R4Q1BxeF9xbWNaUjJ6cTBueEbSAaIBQVVfeXFMTVlzXzJ6Ym1EZWk0RVRVQlNPc3hWZzJWLURsbHVvQkpyY2pQVkhPWTRIZnMweHdNNzV3UUVIVENiOUZlX3gxenNSb1hlMld3RTdYU0ZBMWR0cFhQR2o3a0MwV05tUzRwQVlIM1V1N3B1Q1RCZnBRbVFJWlhpOUo3cFFoM0RwNVk0NXJCWERmUXFyendGMkdka2hWREU2NFlQVUln?oc=5",
+      "title": "Bursa Malaysia ditutup tinggi hari ini - Berita Harian",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxPVWFxbEtFd3ZMNko0NUhnWWVTQVUtZ3lkQ1N4WlozcHVlN1ZUNVdzTzhVWnktMjRocHZhY0VFaGxiblBDaWJlQWxpdW1TOVJPRUk0VWNqa196OHRURE9renJxcXA5R1pLenZlWVdpSGpqWUp5S3VkSlREOE5YRD",
+      "domain": "Berita Harian",
+      "tokens": [
+        "bursa",
+        "malaysia",
+        "ditutup",
+        "tinggi",
+        "hari",
+        "berita",
+        "harian",
+        "href",
+        "https",
+        "news",
+        "google",
+        "com",
+        "rss",
+        "articles",
+        "cbminafbvv95cuxpvwfxbetfd3zmnko0nuhnwwvtqvutz3lkq1n4wlozchvln1zunvdztzhvwnktmjrochzhy0vfagxiblbdawjlqwxpdw1tovjpruk0vwnqa196ohrure9renjxcxa5r1plenzlwvdpsgpqwup5s3vkslreoe5yrd"
+      ],
+      "fetchedAt": "Thu, 24 Dec 2026 12:07:22 GMT"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNaUhmVVFXYjFodDFYX1hMUm81dGxCbDJkazZLRVBQbExMbU44akJwQ3dLbUNjQVJmMUZRWTJVMkh4NXJMOG9RYnE5dzlEMmdhaTVLc3UzdkFHX2VIcGw1Q0s4MVE0YlJ6RkZVYVc3THc5UDY0Y1NqWENXQmNvS1VTc2VudVMwR3NDZkZPR2U0QlZFek90dmJVdjNRdEhyR1Q0aDZYTzJSQUNHZEg5NGNVU2o0OFN1QW5zc0ZIWWxvMGVnVG_SAcgBQVVfeXFMT2tEQWJDMEQzNnlNOW1tMS1SM1FSN0NkdURLa2xuUHhrX1V0d3haWXBkWVZBUUUyQkV3aHN0UnI4RG5FcHZpUEVNYUNob3pMcG45SHJwVUUwakFMdlAxQlFQQV9qSkFUSHQyb2pYdXBhNHRwWTJJU25ubEx5eUxKeUZERDZPZ2N0NDZqYmZJZG9tU0YwWjFkRnQteVUtVDBtbHZUblJRM21ncWxIV282eW5mZUZ0VWlJckVEclVKQU55NWhzMjVTQXU?oc=5",
+      "title": "Mayat wanita diikat baldi bersimen: Jiran dakwa tidak pernah dengar pergaduhan di rumah - Berita Harian",
+      "snippet": "<ol><li><a href=\"https://news.google.com/rss/articles/CBMiwwFBVV95cUxNaUhmVVFXYjFodDFYX1hMUm81dGxCbDJkazZLRVBQbExMbU44akJwQ3dLbUNjQVJmMUZRWTJVMkh4NXJMOG9RYnE5dzlEMmdhaTVLc3UzdkFHX2VIcGw1Q0s4MVE0YlJ6RkZVYVc3THc5UDY0Y1NqWE",
+      "domain": "Berita Harian",
+      "tokens": [
+        "mayat",
+        "wanita",
+        "diikat",
+        "baldi",
+        "bersimen",
+        "jiran",
+        "dakwa",
+        "pernah",
+        "dengar",
+        "pergaduhan",
+        "rumah",
+        "berita",
+        "harian",
+        "href",
+        "https",
+        "news",
+        "google",
+        "com",
+        "rss",
+        "articles",
+        "cbmiwwfbvv95cuxnauhmvvfxyjfoddfyx1hmum81dgxcbdjkazzlrvbqbexmbu44akjwq3dlbunjqvjmmuzrwtjvmkh4nxjmog9ryne5dzlemmdhatvlc3uzdkfhx2vicgw1q0s4mve0ylj6rkzvyvc3thc5udy0y1nqwe"
+      ],
+      "fetchedAt": "Fri, 25 Dec 2026 08:12:49 GMT"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQdUxqalJQLTdrTkZkRzczc2k5SHYtbV9kekg3RGVvTDZGLWNERVQ5cGdjZUN4dGlwRkJLMWFBV1FlY3dkQzNfQlJHQTJaaEFuYmsxSVZYMHlkdm1RaGREV1NOem5JTE82b3UtYWhDdHVRemZoaHhsOGRTVTFua2luRElsbW5pczRtbzRVZkpPTGdzOWx0T0Y0eWpaZEdKbUw2U3hzOE11YXNWa21lUW40WkM3ZFlGWkZJR0g1WUtHUTFkTGpiUGQ3ZWpmeVBfVVNsNERZWUIzVktXSGlXT1ZmRVA0ZXFvckxBUXFtNHpOV0RwQdIBXEFVX3lxTE9VNVV0RW5NTWEzbEZ3eE1QSjg1SENDZWM0eWNWQUd4RUdQblJaWTdZVGpDSTc3bnBiNzQyWkxxMUNwMTA0UXQwME9FczMzS2x1RGJ3Z1JocDlJVHZE?oc=5",
+      "title": "Sabah milik Malaysia, Wisma Putra perlu hantar bantahan diplomatik kepada Filipina - Ronald Kiandee | Sinar Harian - Sinar Harian",
+      "snippet": "<ol><li><a href=\"https://news.google.com/rss/articles/CBMi8gFBVV95cUxQdUxqalJQLTdrTkZkRzczc2k5SHYtbV9kekg3RGVvTDZGLWNERVQ5cGdjZUN4dGlwRkJLMWFBV1FlY3dkQzNfQlJHQTJaaEFuYmsxSVZYMHlkdm1RaGREV1NOem5JTE82b3UtYWhDdHVRemZoaHhsOG",
+      "domain": "Sinar Harian",
+      "tokens": [
+        "sabah",
+        "milik",
+        "malaysia",
+        "wisma",
+        "putra",
+        "perlu",
+        "hantar",
+        "bantahan",
+        "diplomatik",
+        "kepada",
+        "filipina",
+        "ronald",
+        "kiandee",
+        "sinar",
+        "harian",
+        "href",
+        "https",
+        "news",
+        "google",
+        "com",
+        "rss",
+        "articles",
+        "cbmi8gfbvv95cuxqduxqaljqltdrtkzkrzczc2k5shytbv9kekg3rgvvtdzglwnervq5cgdjzun4dglwrkjlmwfbv1fly3dkqznfqljhqtjaaefuymsxsvzymhlkdm1ragrev1noem5jte82b3utywhddhvremzoahhsog"
+      ],
+      "fetchedAt": "Fri, 25 Dec 2026 08:46:00 GMT"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNM2Y3Q3YxTVRkNktyMzhsNG8zU0pvcTRLTHpHMUplMkROOFVJWGp4M2FJWkNLeXRZd3p2M3hlR3B6dURWQWxpRDlGZFFZeXdyUVFTVllEaDZVN1Z3SzFhMzlZaEhfWm01N0wzdlBzQ2wyUW83enhnR1ZuaHZ2NVRXNngtYlF0Nl9rUDBLTmZpNnhVV2x4TzBxdzVSY25LTHNZWEJpOUFwaWIzLWM?oc=5",
+      "title": "PM Anwar jelas sebab nasihat Agong terima peletakan jawatan Zahid - Astro Awani",
+      "snippet": "<ol><li><a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxNM2Y3Q3YxTVRkNktyMzhsNG8zU0pvcTRLTHpHMUplMkROOFVJWGp4M2FJWkNLeXRZd3p2M3hlR3B6dURWQWxpRDlGZFFZeXdyUVFTVllEaDZVN1Z3SzFhMzlZaEhfWm01N0wzdlBzQ2wyUW83enhnR1",
+      "domain": "Astro Awani",
+      "tokens": [
+        "anwar",
+        "jelas",
+        "sebab",
+        "nasihat",
+        "agong",
+        "terima",
+        "peletakan",
+        "jawatan",
+        "zahid",
+        "astro",
+        "awani",
+        "href",
+        "https",
+        "news",
+        "google",
+        "com",
+        "rss",
+        "articles",
+        "cbmiqwfbvv95cuxnm2y3q3yxtvrknktymzhsng8zu0pvctrlthphmuplmkroofvjwgp4m2fjwknlexrzd3p2m3hlr3b6durwqwxprdlgzffzexdyuvftvlleadzvn1z3szfhmzlzaehfwm01n0wzdlbzq2wyuw83enhnr1"
+      ],
+      "fetchedAt": "Fri, 25 Dec 2026 10:12:00 GMT"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOTjZCaUpuN3I3UnNmYk5pSFBmZUZhNlBFeFA2Si1uV1RzOTZPcmhaS1dRNjNQMXRNREt2TWVYTW9nNm1aZ0pTcm9lbmsyYTM0U3I0QkdjbDVfVlBiNGp0czVFYXlNNWxIelY1SHo5V0VIQTg3NndBUEU1Zk9sUW44MXhhNy1yOEZyLWQwb3U3aUZucXhMbDE1X19mQ0EyWXFGd3pUejBveTBBOVFEMkZlUnAtRmJ4ZkHSAVxBVV95cUxPUXVHXzFPV2FvcDFGU1hUZEpnTVduaWJCNi1uNXVOc2FienljSjZrUjhzUGhDRjh2VTduenFQQU1BVnFQNUluaTcwOTI1UWhzNjdnU2hlNDhIeDVZWA?oc=5",
+      "title": "Tiada sebab bubar Parlimen, dukungan masih kuat - Anwar | Sinar Harian - Sinar Harian",
+      "snippet": "<ol><li><a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxOTjZCaUpuN3I3UnNmYk5pSFBmZUZhNlBFeFA2Si1uV1RzOTZPcmhaS1dRNjNQMXRNREt2TWVYTW9nNm1aZ0pTcm9lbmsyYTM0U3I0QkdjbDVfVlBiNGp0czVFYXlNNWxIelY1SHo5V0VIQTg3NndBUE",
+      "domain": "Sinar Harian",
+      "tokens": [
+        "sebab",
+        "bubar",
+        "parlimen",
+        "dukungan",
+        "masih",
+        "kuat",
+        "anwar",
+        "sinar",
+        "harian",
+        "href",
+        "https",
+        "news",
+        "google",
+        "com",
+        "rss",
+        "articles",
+        "cbmitwfbvv95cuxotjzcaupun3i3unnmyk5psfbmzuzhnlbfefa2si1uv1rzotzpcmhas1drnjnqmxrnret2twvytw9nnm1az0ptcm9lbmsyytm0u3i0qkdjbdvfvlbingp0czvfyxlnnwxiely1sho5v0viqtg3nndbue"
+      ],
+      "fetchedAt": "Fri, 25 Dec 2026 08:06:00 GMT"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPc1hGdnFZbW9WTzVsNy1YWkFjX25KSGFfbUtKRTd4TFhWblB2U3FzUDExT0dVcDBSQjVUNDFYZ2ltX3BWa3hNSm1qdUNncmZMaUh2Y0dzRS1oZkRKUGQ1S2ZidGFHRmZPbkpWRkp1d1UyMHlLa1FkaEN4ZEw3MU5hZGFIZjlFUFhkUGQydi0wYw?oc=5",
+      "title": "Polis siasat kes curi kabel ECRL di Bentong - Astro Awani",
+      "snippet": "<ol><li><a href=\"https://news.google.com/rss/articles/CBMijwFBVV95cUxPc1hGdnFZbW9WTzVsNy1YWkFjX25KSGFfbUtKRTd4TFhWblB2U3FzUDExT0dVcDBSQjVUNDFYZ2ltX3BWa3hNSm1qdUNncmZMaUh2Y0dzRS1oZkRKUGQ1S2ZidGFHRmZPbkpWRkp1d1UyMHlLa1FkaE",
+      "domain": "Astro Awani",
+      "tokens": [
+        "polis",
+        "siasat",
+        "kes",
+        "curi",
+        "kabel",
+        "ecrl",
+        "bentong",
+        "astro",
+        "awani",
+        "href",
+        "https",
+        "news",
+        "google",
+        "com",
+        "rss",
+        "articles",
+        "cbmijwfbvv95cuxpc1hgdnfzbw9wtzvsny1ywkfjx25ksgffbutkrtd4tfhwblb2u3fzudext0dvcdbsqjvundfyz2ltx3bwa3hnsm1qdunncmzmauh2y0dzrs1ozkrkugq1s2zidgfhrmzpbkpwrkp1d1uymhlla1fkae"
+      ],
+      "fetchedAt": "Fri, 25 Dec 2026 11:16:00 GMT"
+    }
+  ],
+  "resetTokens": []
+}
