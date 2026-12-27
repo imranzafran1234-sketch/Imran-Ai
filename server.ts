@@ -2,9 +2,11 @@ import crypto from 'crypto';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import fs from 'fs';
+import JSZip from 'jszip';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import { z } from 'zod';
+import { buildAndroidProjectFiles, sanitizeServerUrl } from './shared/androidProjectBuilder';
 import type { ChatMessage, Conversation, GeneratedImageItem, LibraryFileItem, ProjectItem, RemoteTaskItem, SkillItem } from './src/types';
 import {
   createSessionToken,
@@ -187,7 +189,32 @@ app.get('/api/health', (_req, res) => {
     supportsTv: true,
     supportsFloatingAssistant: true,
     supportsQuickSettings: true,
+    supportsApkProjectDownload: true,
+    apkProjectEndpoint: '/api/android/download-zip',
   });
+});
+
+// ---------- ANDROID 9+ & TV APK PROJECT ZIP DOWNLOAD ----------
+app.get('/api/android/download-zip', async (req, res) => {
+  try {
+    const rawUrl = typeof req.query.serverUrl === 'string' ? req.query.serverUrl : '';
+    const fallbackOrigin = `${req.protocol}://${req.get('host') || 'localhost:3000'}`;
+    const targetUrl = sanitizeServerUrl(rawUrl || fallbackOrigin);
+    const zip = new JSZip();
+    const files = buildAndroidProjectFiles(targetUrl);
+    for (const [name, content] of Object.entries(files)) {
+      zip.file(name, content);
+    }
+    const buffer = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Content-Type', 'application/zip');
+    res.setHeader('Content-Disposition', 'attachment; filename="imran-ai-android9-tv-apk-project.zip"');
+    res.setHeader('Content-Length', String(buffer.length));
+    res.send(buffer);
+  } catch (err) {
+    console.error('Failed to build Android APK project zip:', err);
+    res.status(500).json({ error: 'Gagal menjana fail ZIP projek Android.' });
+  }
 });
 
 // ---------- AUTH ----------

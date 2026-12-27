@@ -1,6 +1,7 @@
 import {
   AudioLines,
   Download,
+  ExternalLink,
   Moon,
   Server,
   ShieldCheck,
@@ -11,7 +12,12 @@ import {
   X,
 } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
-import { downloadAndroidCompanionZip } from '../lib/androidCompanionPack';
+import {
+  downloadAndroidCompanionZip,
+  getAndroidZipDownloadUrl,
+  getGithubApkUrl,
+  setGithubApkUrl,
+} from '../lib/androidCompanionPack';
 import { getServerBaseUrl, setServerBaseUrl, testServerConnection } from '../lib/api';
 import { detectAndroidInfo, getGrantedKeys, type DevicePermissions } from '../lib/deviceContext';
 import type { EdgeGlowStyle } from './EdgeGlowFrame';
@@ -53,11 +59,17 @@ export const QuickSettingsDrawer: React.FC<QuickSettingsDrawerProps> = ({
   const [serverInput, setServerInput] = useState('');
   const [serverStatus, setServerStatus] = useState<string>('');
   const [testing, setTesting] = useState(false);
+  const [downloadingZip, setDownloadingZip] = useState(false);
+  const [githubApkInput, setGithubApkInput] = useState('');
+  const [savedGithubApkUrl, setSavedGithubApkUrl] = useState('');
 
   useEffect(() => {
     if (open) {
       setServerInput(getServerBaseUrl());
       setServerStatus('');
+      const gh = getGithubApkUrl();
+      setGithubApkInput(gh);
+      setSavedGithubApkUrl(gh);
     }
   }, [open]);
 
@@ -95,9 +107,29 @@ export const QuickSettingsDrawer: React.FC<QuickSettingsDrawerProps> = ({
   };
 
   const handleDownloadPack = async () => {
-    const targetUrl = getServerBaseUrl() || window.location.origin;
-    await downloadAndroidCompanionZip(targetUrl);
-    onNotify('Pek Android 9+ & TV (.zip) berjaya dimuat turun.');
+    setDownloadingZip(true);
+    try {
+      const targetUrl = getServerBaseUrl() || window.location.origin;
+      await downloadAndroidCompanionZip(targetUrl);
+      onNotify('Projek APK Android 9+ & TV (.zip) berjaya dimuat turun.');
+    } catch {
+      onNotify('Gagal memuat turun fail ZIP projek APK.');
+    } finally {
+      setDownloadingZip(false);
+    }
+  };
+
+  const handleSaveGithubUrl = () => {
+    const clean = setGithubApkUrl(githubApkInput);
+    setSavedGithubApkUrl(clean);
+    if (!githubApkInput.trim()) {
+      onNotify('Pautan GitHub APK dikosongkan.');
+    } else if (clean) {
+      setGithubApkInput(clean);
+      onNotify('Pautan muat turun APK GitHub disimpan.');
+    } else {
+      onNotify('Sila masukkan URL https:// GitHub yang sah.');
+    }
   };
 
   return (
@@ -278,21 +310,65 @@ export const QuickSettingsDrawer: React.FC<QuickSettingsDrawerProps> = ({
           </div>
         </div>
 
-        {/* Install PWA + Native Android 9+ / TV Companion Pack */}
-        <div className="space-y-2.5 border-t border-[var(--border-subtle)] pt-4">
+        {/* Install PWA + Extractable Android 9+ / TV APK Project ZIP + GitHub APK */}
+        <div className="space-y-3 border-t border-[var(--border-subtle)] pt-4">
           <div className="flex flex-wrap items-center gap-2">
             <PWAInstallButton compact />
             <button
               type="button"
+              disabled={downloadingZip}
               onClick={handleDownloadPack}
-              className="inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-violet-400/35 bg-violet-600/15 px-3.5 py-1.5 text-xs font-medium text-violet-100 hover:bg-violet-600/25 cursor-pointer whitespace-nowrap"
+              className="inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-violet-400/35 bg-violet-600/15 px-3.5 py-1.5 text-xs font-medium text-violet-100 hover:bg-violet-600/25 disabled:opacity-50 cursor-pointer whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
-              Muat Turun Pek Android 9+ & TV (.zip)
+              {downloadingZip ? 'Menjana ZIP...' : 'Muat Turun Projek APK (.zip Ekstrak)'}
             </button>
+            <a
+              href={getAndroidZipDownloadUrl(getServerBaseUrl() || window.location.origin)}
+              download="imran-ai-android9-tv-apk-project.zip"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap"
+            >
+              Pautan Terus ZIP
+            </a>
           </div>
+
+          <div className="space-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium">Muat Turun APK di GitHub</span>
+              {savedGithubApkUrl && (
+                <a
+                  href={savedGithubApkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-violet-500 whitespace-nowrap"
+                >
+                  Buka APK GitHub
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+            </div>
+            <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+              Fail <code className="text-violet-300">.github/workflows/build-android-apk.yml</code> sudah disediakan dalam projek ini. Apabila anda tekan butang <strong>GitHub</strong> untuk muat naik repo, GitHub Actions akan membina fail <code className="text-violet-300">IMRAN-AI-Android9-TV.apk</code> secara automatik di bahagian <strong>Releases / Actions</strong>.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <input
+                value={githubApkInput}
+                onChange={(e) => setGithubApkInput(e.target.value)}
+                placeholder="https://github.com/nama-anda/imran-ai/releases"
+                className="flex-1 min-h-[36px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-[11px] focus:border-violet-500 focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={handleSaveGithubUrl}
+                className="min-h-[36px] rounded-lg border border-violet-400/35 bg-violet-600/20 px-3 text-[11px] font-medium text-violet-100 hover:bg-violet-600/30 cursor-pointer whitespace-nowrap"
+              >
+                Simpan Pautan
+              </button>
+            </div>
+          </div>
+
           <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
-            Nota jujur: Di pelayar web, Quick Settings Panel dan tetingkap terapung berfungsi penuh di dalam IMRAN AI. Untuk Tile sistem Android, overlay di atas aplikasi lain, dan mod pembantu lalai (<code className="text-violet-300">ASSIST</code>), bina fail Kotlin/XML daripada pek `.zip` ini menggunakan Android Studio.
+            Nota jujur: Pelayan web ini tidak mempunyai Android SDK untuk menyusun binari <code className="text-violet-300">.apk</code> siap pasang secara terus di pelayar. Muat turun ZIP di atas untuk ekstrak ke Android Studio, atau tolak projek ke GitHub supaya GitHub Actions membina <code className="text-violet-300">.apk</code> sebenar secara percuma.
           </p>
         </div>
       </div>
