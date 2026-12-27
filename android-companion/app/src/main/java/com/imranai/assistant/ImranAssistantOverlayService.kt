@@ -14,15 +14,22 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.PixelFormat
 import android.graphics.SweepGradient
+import android.graphics.drawable.GradientDrawable
+import android.net.Uri
 import android.os.Build
 import android.os.IBinder
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.view.animation.LinearInterpolator
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
+import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import android.widget.TextView
 import androidx.core.app.NotificationCompat
 
 class ImranAssistantOverlayService : Service() {
@@ -30,6 +37,7 @@ class ImranAssistantOverlayService : Service() {
     private var container: FrameLayout? = null
     private var overlayWebView: WebView? = null
     private var glowAnimator: ValueAnimator? = null
+    private var showingFallback = false
 
     private inner class EdgeGlowView(context: Context) : View(context) {
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -64,6 +72,19 @@ class ImranAssistantOverlayService : Service() {
         }
     }
 
+    private fun showOverlayFallback(code: String, url: String, msg: String) {
+        if (showingFallback) return
+        showingFallback = true
+        val fallbackUri = Uri.parse("file:///android_asset/imran_offline.html")
+            .buildUpon()
+            .appendQueryParameter("code", code)
+            .appendQueryParameter("url", url)
+            .appendQueryParameter("msg", msg)
+            .build()
+            .toString()
+        overlayWebView?.post { overlayWebView?.loadUrl(fallbackUri) }
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate() {
         super.onCreate()
@@ -88,12 +109,43 @@ class ImranAssistantOverlayService : Service() {
             ?: BuildConfig.IMRAN_SERVER_URL.trimEnd('/')
 
         val webView = WebView(this).apply {
-            setBackgroundColor(Color.TRANSPARENT)
+            setBackgroundColor(Color.parseColor("#EE090714"))
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
+            settings.allowFileAccess = true
             settings.mediaPlaybackRequiresUserGesture = false
             settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+            settings.userAgentString = settings.userAgentString.replace("; wv", "") + " ImranAI-Android/1.1"
             addJavascriptInterface(ImranDeviceDataBridge(this@ImranAssistantOverlayService), "ImranAndroid")
+            webViewClient = object : WebViewClient() {
+                override fun onReceivedHttpError(
+                    view: WebView,
+                    request: WebResourceRequest,
+                    errorResponse: WebResourceResponse
+                ) {
+                    if (request.isForMainFrame && errorResponse.statusCode >= 400) {
+                        showOverlayFallback(
+                            errorResponse.statusCode.toString(),
+                            request.url.toString(),
+                            errorResponse.reasonPhrase.orEmpty()
+                        )
+                    }
+                }
+
+                override fun onReceivedError(
+                    view: WebView,
+                    request: WebResourceRequest,
+                    error: WebResourceError
+                ) {
+                    if (request.isForMainFrame) {
+                        showOverlayFallback(
+                            error.errorCode.toString(),
+                            request.url.toString(),
+                            error.description?.toString().orEmpty()
+                        )
+                    }
+                }
+            }
             loadUrl("$baseUrl/?assistant=1")
         }
 
@@ -101,9 +153,31 @@ class ImranAssistantOverlayService : Service() {
             FrameLayout.LayoutParams.MATCH_PARENT,
             FrameLayout.LayoutParams.MATCH_PARENT
         ).apply {
-            setMargins(14, 14, 14, 14)
+            setMargins(18, 92, 18, 18)
         }
         root.addView(webView, webParams)
+
+        // Close button pill so user can always dismiss the floating overlay cleanly
+        val closeBtn = TextView(this).apply {
+            text = "✕ Tutup"
+            setTextColor(Color.WHITE)
+            textSize = 13f
+            setPadding(32, 16, 32, 16)
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor("#CC1F1638"))
+                cornerRadius = 999f
+                setStroke(2, Color.parseColor("#88A855F7"))
+            }
+            setOnClickListener { stopSelf() }
+        }
+        val closeParams = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.WRAP_CONTENT,
+            FrameLayout.LayoutParams.WRAP_CONTENT
+        ).apply {
+            gravity = Gravity.TOP or Gravity.END
+            setMargins(0, 28, 28, 0)
+        }
+        root.addView(closeBtn, closeParams)
 
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,

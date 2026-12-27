@@ -5,12 +5,84 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.net.Uri
 import android.os.BatteryManager
 import android.os.Build
+import android.provider.Settings
 import android.webkit.JavascriptInterface
 import org.json.JSONObject
 
 class ImranDeviceDataBridge(private val context: Context) {
+    private fun isSafeHttpUrl(url: String?): Boolean {
+        val clean = url?.trim().orEmpty()
+        return clean.startsWith("http://") || clean.startsWith("https://")
+    }
+
+    @JavascriptInterface
+    fun getServerUrl(): String {
+        val prefs = context.getSharedPreferences("imran_prefs", Context.MODE_PRIVATE)
+        val raw = prefs.getString("server_url", BuildConfig.IMRAN_SERVER_URL)
+            ?.trim()
+            ?.trimEnd('/')
+        return if (isSafeHttpUrl(raw)) raw!! else BuildConfig.IMRAN_SERVER_URL.trimEnd('/')
+    }
+
+    @JavascriptInterface
+    fun saveServerUrl(url: String): Boolean {
+        val clean = url.trim().trimEnd('/')
+        if (!isSafeHttpUrl(clean)) return false
+        context.getSharedPreferences("imran_prefs", Context.MODE_PRIVATE)
+            .edit()
+            .putString("server_url", clean)
+            .apply()
+        val act = context as? MainActivity
+        if (act != null) {
+            act.runOnUiThread { act.loadConfiguredServer() }
+        }
+        return true
+    }
+
+    @JavascriptInterface
+    fun retryServer() {
+        val act = context as? MainActivity
+        if (act != null) {
+            act.runOnUiThread { act.loadConfiguredServer() }
+        }
+    }
+
+    @JavascriptInterface
+    fun openExternalUrl(url: String): Boolean {
+        val clean = url.trim()
+        if (!isSafeHttpUrl(clean)) return false
+        return try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(clean))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    @JavascriptInterface
+    fun launchFloatingOverlay(): Boolean {
+        if (!Settings.canDrawOverlays(context)) {
+            val permIntent = Intent(
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:${context.packageName}")
+            ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(permIntent)
+            return false
+        }
+        val serviceIntent = Intent(context, ImranAssistantOverlayService::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            context.startForegroundService(serviceIntent)
+        } else {
+            context.startService(serviceIntent)
+        }
+        return true
+    }
+
     // Only invoked when user explicitly grants consent inside IMRAN AI UI
     @JavascriptInterface
     fun getDeviceSnapshot(consentGranted: Boolean): String {

@@ -12,32 +12,47 @@ import android.os.Bundle
 import android.os.Environment
 import android.provider.Settings
 import android.view.ViewGroup
+import android.webkit.CookieManager
 import android.webkit.DownloadListener
 import android.webkit.GeolocationPermissions
 import android.webkit.PermissionRequest
 import android.webkit.URLUtil
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
+    private lateinit var rootLayout: FrameLayout
     private lateinit var webView: WebView
+    private var showingFallback = false
 
-    private fun resolveTargetUrl(intent: Intent?): String {
+    fun getSavedServerUrl(): String {
         val prefs = getSharedPreferences("imran_prefs", MODE_PRIVATE)
-        val base = prefs.getString("server_url", BuildConfig.IMRAN_SERVER_URL)
+        val raw = prefs.getString("server_url", BuildConfig.IMRAN_SERVER_URL)
             ?.trim()
             ?.trimEnd('/')
-            ?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
-            ?: BuildConfig.IMRAN_SERVER_URL.trimEnd('/')
+        return if (!raw.isNullOrEmpty() && (raw.startsWith("http://") || raw.startsWith("https://"))) {
+            raw
+        } else {
+            BuildConfig.IMRAN_SERVER_URL.trimEnd('/')
+        }
+    }
 
+    private fun resolveTargetUrl(intent: Intent?): String {
+        val base = getSavedServerUrl()
         return if (intent?.action == Intent.ACTION_ASSIST) {
             "$base/?assistant=1"
         } else {
@@ -45,17 +60,50 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    fun loadConfiguredServer(intent: Intent? = null) {
+        showingFallback = false
+        webView.loadUrl(resolveTargetUrl(intent))
+    }
+
+    private fun showFallbackPage(code: String, url: String, message: String) {
+        if (showingFallback) return
+        showingFallback = true
+        val fallbackUri = Uri.parse("file:///android_asset/imran_offline.html")
+            .buildUpon()
+            .appendQueryParameter("code", code)
+            .appendQueryParameter("url", url)
+            .appendQueryParameter("msg", message)
+            .build()
+            .toString()
+        runOnUiThread {
+            webView.loadUrl(fallbackUri)
+        }
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // Ensure dark system bars with crisp white icons on Android 9+ through Android 15
         window.statusBarColor = Color.parseColor("#05050A")
         window.navigationBarColor = Color.parseColor("#05050A")
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
 
-        webView = WebView(this).apply {
+        rootLayout = FrameLayout(this).apply {
+            setBackgroundColor(Color.parseColor("#05050A"))
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        }
+
+        webView = WebView(this).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
             )
             setBackgroundColor(Color.parseColor("#05050A"))
             isFocusable = true
@@ -66,26 +114,62 @@ class MainActivity : AppCompatActivity() {
                 domStorageEnabled = true
                 databaseEnabled = true
                 mediaPlaybackRequiresUserGesture = false
-                allowFileAccess = false
+                allowFileAccess = true
+                allowContentAccess = true
                 mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
                 setGeolocationEnabled(true)
                 useWideViewPort = true
                 loadWithOverviewMode = true
-                userAgentString = "$userAgentString ImranAI-Android/1.0"
+                cacheMode = WebSettings.LOAD_DEFAULT
+                // Remove "; wv" marker so strict proxies/servers serve cleanly
+                userAgentString = userAgentString.replace("; wv", "") + " ImranAI-Android/1.1"
             }
+
+            CookieManager.getInstance().setAcceptCookie(true)
+            CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
 
             addJavascriptInterface(ImranDeviceDataBridge(this@MainActivity), "ImranAndroid")
 
             webViewClient = object : WebViewClient() {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                     val url = request.url.toString()
-                    return if (url.startsWith("http://") || url.startsWith("https://")) {
+                    return if (
+                        url.startsWith("http://") ||
+                        url.startsWith("https://") ||
+                        url.startsWith("file:///android_asset/")
+                    ) {
                         false
                     } else {
                         try {
                             startActivity(Intent(Intent.ACTION_VIEW, request.url))
                         } catch (_: Exception) {}
                         true
+                    }
+                }
+
+                override fun onReceivedHttpError(
+                    view: WebView,
+                    request: WebResourceRequest,
+                    errorResponse: WebResourceResponse
+                ) {
+                    super.onReceivedHttpError(view, request, errorResponse)
+                    if (request.isForMainFrame && errorResponse.statusCode >= 400) {
+                        val code = errorResponse.statusCode.toString()
+                        val msg = errorResponse.reasonPhrase.orEmpty()
+                        showFallbackPage(code, request.url.toString(), msg)
+                    }
+                }
+
+                override fun onReceivedError(
+                    view: WebView,
+                    request: WebResourceRequest,
+                    error: WebResourceError
+                ) {
+                    super.onReceivedError(view, request, error)
+                    if (request.isForMainFrame) {
+                        val code = error.errorCode.toString()
+                        val msg = error.description?.toString().orEmpty()
+                        showFallbackPage(code, request.url.toString(), msg)
                     }
                 }
             }
@@ -124,21 +208,19 @@ class MainActivity : AppCompatActivity() {
                 if (url.startsWith("blob:")) {
                     Toast.makeText(
                         this@MainActivity,
-                        "Muat turun melalui server sedang disediakan...",
+                        "Sila gunakan butang Pautan Terus ZIP untuk muat turun di Android.",
                         Toast.LENGTH_SHORT
                     ).show()
                     return@DownloadListener
                 }
                 try {
+                    val fileName = URLUtil.guessFileName(url, contentDisposition, mimeType)
                     val request = DownloadManager.Request(Uri.parse(url)).apply {
                         setMimeType(mimeType)
                         addRequestHeader("User-Agent", userAgent)
-                        setTitle(URLUtil.guessFileName(url, contentDisposition, mimeType))
+                        setTitle(fileName)
                         setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                        setDestinationInExternalPublicDir(
-                            Environment.DIRECTORY_DOWNLOADS,
-                            URLUtil.guessFileName(url, contentDisposition, mimeType)
-                        )
+                        setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
                     }
                     val dm = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
                     dm.enqueue(request)
@@ -151,13 +233,24 @@ class MainActivity : AppCompatActivity() {
             })
         }
 
-        setContentView(webView)
+        rootLayout.addView(webView)
+        setContentView(rootLayout)
+
+        // Apply safe-area insets so WebView never overlaps status bar, notch, or gesture bar
+        ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, windowInsets ->
+            val insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
+            windowInsets
+        }
+
         requestInitialNotificationPermission()
-        webView.loadUrl(resolveTargetUrl(intent))
+        loadConfiguredServer(intent)
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (webView.canGoBack()) {
+                if (webView.canGoBack() && !showingFallback) {
                     webView.goBack()
                 } else {
                     isEnabled = false
@@ -171,18 +264,21 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         if (intent.action == Intent.ACTION_ASSIST) {
-            webView.loadUrl(resolveTargetUrl(intent))
+            loadConfiguredServer(intent)
         }
     }
 
-    fun requestOverlayIfNeeded() {
-        if (!Settings.canDrawOverlays(this)) {
+    fun requestOverlayIfNeeded(): Boolean {
+        return if (!Settings.canDrawOverlays(this)) {
             startActivity(
                 Intent(
                     Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                     Uri.parse("package:$packageName")
                 )
             )
+            false
+        } else {
+            true
         }
     }
 
