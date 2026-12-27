@@ -21,10 +21,28 @@ class ImranDeviceDataBridge(private val context: Context) {
     @JavascriptInterface
     fun getServerUrl(): String {
         val prefs = context.getSharedPreferences("imran_prefs", Context.MODE_PRIVATE)
-        val raw = prefs.getString("server_url", BuildConfig.IMRAN_SERVER_URL)
-            ?.trim()
-            ?.trimEnd('/')
-        return if (isSafeHttpUrl(raw)) raw!! else BuildConfig.IMRAN_SERVER_URL.trimEnd('/')
+        val raw = prefs.getString("server_url", null)?.trim()?.trimEnd('/')
+        if (raw.isNullOrEmpty() || raw.contains("ais-pre-") || raw.contains("ais-dev-")) {
+            return ImranLocalServer.getBaseUrl()
+        }
+        return if (raw.startsWith("http://") || raw.startsWith("https://")) {
+            raw
+        } else {
+            ImranLocalServer.getBaseUrl()
+        }
+    }
+
+    @JavascriptInterface
+    fun useEmbeddedServer(): Boolean {
+        context.getSharedPreferences("imran_prefs", Context.MODE_PRIVATE)
+            .edit()
+            .remove("server_url")
+            .apply()
+        val act = context as? MainActivity
+        if (act != null) {
+            act.runOnUiThread { act.loadEmbeddedServer() }
+        }
+        return true
     }
 
     @JavascriptInterface

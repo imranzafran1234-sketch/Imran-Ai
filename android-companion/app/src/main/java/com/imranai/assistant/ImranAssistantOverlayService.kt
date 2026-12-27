@@ -101,12 +101,19 @@ class ImranAssistantOverlayService : Service() {
             )
         )
 
+        val localBase = ImranLocalServer.ensureStarted(applicationContext)
         val prefs = getSharedPreferences("imran_prefs", MODE_PRIVATE)
-        val baseUrl = prefs.getString("server_url", BuildConfig.IMRAN_SERVER_URL)
-            ?.trim()
-            ?.trimEnd('/')
-            ?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
-            ?: BuildConfig.IMRAN_SERVER_URL.trimEnd('/')
+        val rawSaved = prefs.getString("server_url", null)?.trim()?.trimEnd('/')
+        val baseUrl = if (
+            rawSaved.isNullOrEmpty() ||
+            rawSaved.contains("ais-pre-") ||
+            rawSaved.contains("ais-dev-") ||
+            (!rawSaved.startsWith("http://") && !rawSaved.startsWith("https://"))
+        ) {
+            localBase
+        } else {
+            rawSaved
+        }
 
         val webView = WebView(this).apply {
             setBackgroundColor(Color.parseColor("#EE090714"))
@@ -124,11 +131,16 @@ class ImranAssistantOverlayService : Service() {
                     errorResponse: WebResourceResponse
                 ) {
                     if (request.isForMainFrame && errorResponse.statusCode >= 400) {
-                        showOverlayFallback(
-                            errorResponse.statusCode.toString(),
-                            request.url.toString(),
-                            errorResponse.reasonPhrase.orEmpty()
-                        )
+                        val failed = request.url.toString()
+                        if (!failed.startsWith("http://127.0.0.1")) {
+                            view.post { view.loadUrl("$localBase/?assistant=1") }
+                        } else {
+                            showOverlayFallback(
+                                errorResponse.statusCode.toString(),
+                                failed,
+                                errorResponse.reasonPhrase.orEmpty()
+                            )
+                        }
                     }
                 }
 
@@ -138,11 +150,16 @@ class ImranAssistantOverlayService : Service() {
                     error: WebResourceError
                 ) {
                     if (request.isForMainFrame) {
-                        showOverlayFallback(
-                            error.errorCode.toString(),
-                            request.url.toString(),
-                            error.description?.toString().orEmpty()
-                        )
+                        val failed = request.url.toString()
+                        if (!failed.startsWith("http://127.0.0.1")) {
+                            view.post { view.loadUrl("$localBase/?assistant=1") }
+                        } else {
+                            showOverlayFallback(
+                                error.errorCode.toString(),
+                                failed,
+                                error.description?.toString().orEmpty()
+                            )
+                        }
                     }
                 }
             }

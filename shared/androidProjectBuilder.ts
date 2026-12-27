@@ -1,3 +1,6 @@
+import { buildImranLocalAiKt } from './androidImranLocalAi';
+import { buildImranLocalServerKt } from './androidImranLocalServer';
+
 export const DEFAULT_SERVER_PLACEHOLDER = 'https://ais-pre-jdepryrdgxrrwmbuvyzk7h-452421907463.asia-northeast1.run.app';
 
 export function sanitizeServerUrl(input?: string): string {
@@ -67,8 +70,8 @@ android {
         applicationId = "com.imranai.assistant"
         minSdk = 28 // Android 9.0 (Pie) and above + Android TV
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "2.0.0"
 
         buildConfigField("String", "IMRAN_SERVER_URL", "\\"\${imranServerUrl}\\"")
     }
@@ -630,13 +633,15 @@ class MainActivity : AppCompatActivity() {
 
     fun getSavedServerUrl(): String {
         val prefs = getSharedPreferences("imran_prefs", MODE_PRIVATE)
-        val raw = prefs.getString("server_url", BuildConfig.IMRAN_SERVER_URL)
-            ?.trim()
-            ?.trimEnd('/')
-        return if (!raw.isNullOrEmpty() && (raw.startsWith("http://") || raw.startsWith("https://"))) {
+        val raw = prefs.getString("server_url", null)?.trim()?.trimEnd('/')
+        // Auto-migrate away from broken/private preview URLs (ais-pre / ais-dev) to embedded server
+        if (raw.isNullOrEmpty() || raw.contains("ais-pre-") || raw.contains("ais-dev-")) {
+            return ImranLocalServer.getBaseUrl()
+        }
+        return if (raw.startsWith("http://") || raw.startsWith("https://")) {
             raw
         } else {
-            BuildConfig.IMRAN_SERVER_URL.trimEnd('/')
+            ImranLocalServer.getBaseUrl()
         }
     }
 
@@ -649,12 +654,32 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    fun loadEmbeddedServer(intent: Intent? = null) {
+        showingFallback = false
+        val localBase = ImranLocalServer.ensureStarted(applicationContext)
+        val target = if (intent?.action == Intent.ACTION_ASSIST) "$localBase/?assistant=1" else localBase
+        webView.loadUrl(target)
+    }
+
     fun loadConfiguredServer(intent: Intent? = null) {
         showingFallback = false
+        ImranLocalServer.ensureStarted(applicationContext)
         webView.loadUrl(resolveTargetUrl(intent))
     }
 
     private fun showFallbackPage(code: String, url: String, message: String) {
+        // If a custom external server URL fails (e.g., 404 or offline), seamlessly fall back into our embedded live app!
+        if (!url.startsWith("http://127.0.0.1")) {
+            runOnUiThread {
+                Toast.makeText(
+                    this,
+                    "Pelayan luar tidak dapat dicapai ($code) — beralih ke server terbina dalam IMRAN AI.",
+                    Toast.LENGTH_SHORT
+                ).show()
+                loadEmbeddedServer()
+            }
+            return
+        }
         if (showingFallback) return
         showingFallback = true
         val fallbackUri = Uri.parse("file:///android_asset/imran_offline.html")
@@ -1048,12 +1073,19 @@ class ImranAssistantOverlayService : Service() {
             )
         )
 
+        val localBase = ImranLocalServer.ensureStarted(applicationContext)
         val prefs = getSharedPreferences("imran_prefs", MODE_PRIVATE)
-        val baseUrl = prefs.getString("server_url", BuildConfig.IMRAN_SERVER_URL)
-            ?.trim()
-            ?.trimEnd('/')
-            ?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
-            ?: BuildConfig.IMRAN_SERVER_URL.trimEnd('/')
+        val rawSaved = prefs.getString("server_url", null)?.trim()?.trimEnd('/')
+        val baseUrl = if (
+            rawSaved.isNullOrEmpty() ||
+            rawSaved.contains("ais-pre-") ||
+            rawSaved.contains("ais-dev-") ||
+            (!rawSaved.startsWith("http://") && !rawSaved.startsWith("https://"))
+        ) {
+            localBase
+        } else {
+            rawSaved
+        }
 
         val webView = WebView(this).apply {
             setBackgroundColor(Color.parseColor("#EE090714"))
@@ -1071,11 +1103,16 @@ class ImranAssistantOverlayService : Service() {
                     errorResponse: WebResourceResponse
                 ) {
                     if (request.isForMainFrame && errorResponse.statusCode >= 400) {
-                        showOverlayFallback(
-                            errorResponse.statusCode.toString(),
-                            request.url.toString(),
-                            errorResponse.reasonPhrase.orEmpty()
-                        )
+                        val failed = request.url.toString()
+                        if (!failed.startsWith("http://127.0.0.1")) {
+                            view.post { view.loadUrl("$localBase/?assistant=1") }
+                        } else {
+                            showOverlayFallback(
+                                errorResponse.statusCode.toString(),
+                                failed,
+                                errorResponse.reasonPhrase.orEmpty()
+                            )
+                        }
                     }
                 }
 
@@ -1085,11 +1122,16 @@ class ImranAssistantOverlayService : Service() {
                     error: WebResourceError
                 ) {
                     if (request.isForMainFrame) {
-                        showOverlayFallback(
-                            error.errorCode.toString(),
-                            request.url.toString(),
-                            error.description?.toString().orEmpty()
-                        )
+                        val failed = request.url.toString()
+                        if (!failed.startsWith("http://127.0.0.1")) {
+                            view.post { view.loadUrl("$localBase/?assistant=1") }
+                        } else {
+                            showOverlayFallback(
+                                error.errorCode.toString(),
+                                failed,
+                                error.description?.toString().orEmpty()
+                            )
+                        }
                     }
                 }
             }
@@ -1227,10 +1269,28 @@ class ImranDeviceDataBridge(private val context: Context) {
     @JavascriptInterface
     fun getServerUrl(): String {
         val prefs = context.getSharedPreferences("imran_prefs", Context.MODE_PRIVATE)
-        val raw = prefs.getString("server_url", BuildConfig.IMRAN_SERVER_URL)
-            ?.trim()
-            ?.trimEnd('/')
-        return if (isSafeHttpUrl(raw)) raw!! else BuildConfig.IMRAN_SERVER_URL.trimEnd('/')
+        val raw = prefs.getString("server_url", null)?.trim()?.trimEnd('/')
+        if (raw.isNullOrEmpty() || raw.contains("ais-pre-") || raw.contains("ais-dev-")) {
+            return ImranLocalServer.getBaseUrl()
+        }
+        return if (raw.startsWith("http://") || raw.startsWith("https://")) {
+            raw
+        } else {
+            ImranLocalServer.getBaseUrl()
+        }
+    }
+
+    @JavascriptInterface
+    fun useEmbeddedServer(): Boolean {
+        context.getSharedPreferences("imran_prefs", Context.MODE_PRIVATE)
+            .edit()
+            .remove("server_url")
+            .apply()
+        val act = context as? MainActivity
+        if (act != null) {
+            act.runOnUiThread { act.loadEmbeddedServer() }
+        }
+        return true
     }
 
     @JavascriptInterface
@@ -1489,6 +1549,8 @@ Pelayan lalai dikonfigurasi: **${cleanUrl}**
     'app/src/main/AndroidManifest.xml': manifest,
     'app/src/main/assets/imran_offline.html': offlineHtml,
     'app/src/main/java/com/imranai/assistant/MainActivity.kt': mainActivity,
+    'app/src/main/java/com/imranai/assistant/ImranLocalAi.kt': buildImranLocalAiKt(),
+    'app/src/main/java/com/imranai/assistant/ImranLocalServer.kt': buildImranLocalServerKt(),
     'app/src/main/java/com/imranai/assistant/ImranQuickSettingsTile.kt': qsTile,
     'app/src/main/java/com/imranai/assistant/ImranAssistantOverlayService.kt': overlayService,
     'app/src/main/java/com/imranai/assistant/ImranVoiceInteractionService.kt': voiceService,

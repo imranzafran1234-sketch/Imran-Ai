@@ -282,7 +282,9 @@ export const QuickSettingsDrawer: React.FC<QuickSettingsDrawerProps> = ({
             <span>Sambungan Server App (Pilihan)</span>
           </div>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            Biarkan kosong untuk guna pelayan ini, atau masukkan URL server IMRAN AI sendiri (contoh: pelayan rumah atau LAN TV).
+            {window.location.hostname === '127.0.0.1'
+              ? 'Server tempatan terbina dalam peranti sedang aktif (luar talian & dalam talian). Isi URL di bawah hanya jika mahu sambung ke server luar/PC lain.'
+              : 'Biarkan kosong untuk guna pelayan ini, atau masukkan URL server IMRAN AI sendiri (contoh: pelayan rumah atau LAN TV).'}
           </p>
           <div className="flex flex-col sm:flex-row gap-2">
             <input
@@ -301,7 +303,12 @@ export const QuickSettingsDrawer: React.FC<QuickSettingsDrawerProps> = ({
             </button>
           </div>
           <div className="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
-            <span className="tabular-nums truncate">{serverStatus || `Lalai: ${window.location.origin}`}</span>
+            <span className="tabular-nums truncate">
+              {serverStatus ||
+                (window.location.hostname === '127.0.0.1'
+                  ? 'Server peranti aktif (Luar talian & Dalam talian)'
+                  : `Lalai: ${window.location.origin}`)}
+            </span>
             {getServerBaseUrl() && (
               <button type="button" onClick={handleResetServer} className="text-violet-300 hover:underline cursor-pointer shrink-0 ml-2">
                 Guna lalai

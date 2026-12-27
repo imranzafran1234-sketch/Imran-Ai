@@ -16,8 +16,8 @@ android {
         applicationId = "com.imranai.assistant"
         minSdk = 28 // Android 9.0 (Pie) and above + Android TV
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "2.0.0"
 
         buildConfigField("String", "IMRAN_SERVER_URL", "\"${imranServerUrl}\"")
     }

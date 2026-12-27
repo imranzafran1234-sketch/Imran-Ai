@@ -41,13 +41,15 @@ class MainActivity : AppCompatActivity() {
 
     fun getSavedServerUrl(): String {
         val prefs = getSharedPreferences("imran_prefs", MODE_PRIVATE)
-        val raw = prefs.getString("server_url", BuildConfig.IMRAN_SERVER_URL)
-            ?.trim()
-            ?.trimEnd('/')
-        return if (!raw.isNullOrEmpty() && (raw.startsWith("http://") || raw.startsWith("https://"))) {
+        val raw = prefs.getString("server_url", null)?.trim()?.trimEnd('/')
+        // Auto-migrate away from broken/private preview URLs (ais-pre / ais-dev) to embedded server
+        if (raw.isNullOrEmpty() || raw.contains("ais-pre-") || raw.contains("ais-dev-")) {
+            return ImranLocalServer.getBaseUrl()
+        }
+        return if (raw.startsWith("http://") || raw.startsWith("https://")) {
             raw
         } else {
-            BuildConfig.IMRAN_SERVER_URL.trimEnd('/')
+            ImranLocalServer.getBaseUrl()
         }
     }
 
@@ -60,12 +62,32 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    fun loadEmbeddedServer(intent: Intent? = null) {
+        showingFallback = false
+        val localBase = ImranLocalServer.ensureStarted(applicationContext)
+        val target = if (intent?.action == Intent.ACTION_ASSIST) "$localBase/?assistant=1" else localBase
+        webView.loadUrl(target)
+    }
+
     fun loadConfiguredServer(intent: Intent? = null) {
         showingFallback = false
+        ImranLocalServer.ensureStarted(applicationContext)
         webView.loadUrl(resolveTargetUrl(intent))
     }
 
     private fun showFallbackPage(code: String, url: String, message: String) {
+        // If a custom external server URL fails (e.g., 404 or offline), seamlessly fall back into our embedded live app!
+        if (!url.startsWith("http://127.0.0.1")) {
+            runOnUiThread {
+                Toast.makeText(
+                    this,
+                    "Pelayan luar tidak dapat dicapai ($code) — beralih ke server terbina dalam IMRAN AI.",
+                    Toast.LENGTH_SHORT
+                ).show()
+                loadEmbeddedServer()
+            }
+            return
+        }
         if (showingFallback) return
         showingFallback = true
         val fallbackUri = Uri.parse("file:///android_asset/imran_offline.html")
