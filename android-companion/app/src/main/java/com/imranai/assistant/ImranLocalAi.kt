@@ -1,3 +1,5 @@
+import kotlin.math.pow
+
 private fun safeEvalMath(rawExpr: String): Double? {
     val expr = rawExpr
         .replace("×", "*")
@@ -22,70 +24,47 @@ private fun safeEvalMath(rawExpr: String): Double? {
 
                 while (pos < input.length) {
                     val c = input[pos]
-
                     if (c.isDigit()) {
                         pos++
                     } else if (c == '.' && !hasDot) {
                         hasDot = true
                         pos++
-                    } else {
-                        break
-                    }
+                    } else break
                 }
 
-                if (start == pos) {
-                    throw IllegalArgumentException("Number expected")
-                }
-
+                if (start == pos) throw IllegalArgumentException("Number expected")
                 return input.substring(start, pos).toDouble()
             }
 
             private fun parseExpr(): Double {
                 var value = parseTerm()
-
                 while (peek() == '+' || peek() == '-') {
                     val op = input[pos++]
                     val right = parseTerm()
-
-                    value = if (op == '+') {
-                        value + right
-                    } else {
-                        value - right
-                    }
+                    value = if (op == '+') value + right else value - right
                 }
-
                 return value
             }
 
             private fun parseTerm(): Double {
                 var value = parsePower()
-
                 while (peek() == '*' || peek() == '/') {
                     val op = input[pos++]
                     val right = parsePower()
-
                     if (op == '/') {
-                        if (right == 0.0) {
-                            throw ArithmeticException("Division by zero")
-                        }
+                        if (right == 0.0) throw ArithmeticException("Division by zero")
                         value /= right
-                    } else {
-                        value *= right
-                    }
+                    } else value *= right
                 }
-
                 return value
             }
 
             private fun parsePower(): Double {
                 val base = parseFactor()
-
                 return if (peek() == '^') {
                     pos++
                     base.pow(parsePower())
-                } else {
-                    base
-                }
+                } else base
             }
 
             private fun parseFactor(): Double {
@@ -93,34 +72,25 @@ private fun safeEvalMath(rawExpr: String): Double? {
                     pos++
                     return parseFactor()
                 }
-
                 if (peek() == '-') {
                     pos++
                     return -parseFactor()
                 }
-
                 if (peek() == '(') {
                     pos++
                     val value = parseExpr()
-
-                    if (peek() != ')') {
-                        throw IllegalArgumentException("Missing closing bracket")
-                    }
-
+                    if (peek() != ')') throw IllegalArgumentException("Missing closing bracket")
                     pos++
                     return value
                 }
-
                 return parseNumber()
             }
 
             fun parse(): Double {
                 val result = parseExpr()
-
                 if (pos != input.length || !result.isFinite()) {
                     throw IllegalArgumentException("Invalid expression")
                 }
-
                 return result
             }
         }
